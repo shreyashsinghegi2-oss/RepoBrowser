@@ -21,6 +21,7 @@ export async function POST(req) {
           files.map((f) => f.path),
           analysed,
           (paths) => loadFiles(owner, repo, sha, paths, 8),
+          { sizes: new Map(files.map((f) => [f.path, f.size])) },
         ),
         loadFiles(owner, repo, sha, [...analysed, ...(hasGoMod ? ["go.mod"] : [])], 16),
       ]);
